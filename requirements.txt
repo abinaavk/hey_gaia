@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════
+# Gaia Home — requirements.txt
+#
+# BEFORE running pip install -r requirements.txt, run:
+#   sudo apt install ffmpeg python3-dev build-essential -y
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install openai-whisper
+# ═══════════════════════════════════════════════════════════════
+
+# Web framework
+flask>=3.0.0
+waitress>=3.0.0
+python-dotenv>=1.0.0
+
+# Whisper STT (torch must be installed first separately)
+openai-whisper>=20231117
+
+# TTS
+gTTS>=2.5.0
+
+# HTTP
+requests>=2.31.0
+
+# Spotify
+spotipy>=2.23.0
+
+# Utilities
+numpy>=1.24.0
+more-itertools>=10.0.0
