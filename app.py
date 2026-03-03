@@ -309,6 +309,6 @@ if __name__ == '__main__':
     try:
         from waitress import serve
         print("Gaia Home running on http://0.0.0.0:5000")
-        serve(app, host='0.0.0.0', port=5000, threads=4)
+        serve(app, host='0.0.0.0', port=5101, threads=4)
     except ImportError:
-        app.run(host='0.0.0.0', port=5000, debug=False, threaded=True)
+        app.run(host='0.0.0.0', port=5101, debug=False, threaded=True)
