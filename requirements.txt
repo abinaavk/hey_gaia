@@ -1,0 +1,7 @@
+flask>=3.0
+openai-whisper
+gtts
+spotipy
+requests
+waitress
+python-dotenv

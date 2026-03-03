@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Gaia Home</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07090d; --surface:#0c1018; --border:#1c2535; --border2:#253040;
+  --accent:#22d3a0; --blue:#3b9eff; --amber:#f5a623; --red:#f04f5a;
+  --green:#1db954; --purple:#a78bfa; --text:#b8c5d6; --muted:#3d5166;
+  --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--bg);font-family:var(--sans);color:var(--text);
+  min-height:100dvh;-webkit-font-smoothing:antialiased;}
+
+/* header */
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);
+  height:50px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;position:sticky;top:0;z-index:200;}
+.hdr-l{display:flex;align-items:center;gap:9px;}
+.pulse-ring{width:24px;height:24px;flex-shrink:0;
+  border:1.5px solid var(--accent);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;}
+.pulse-ring::before{content:'';width:6px;height:6px;
+  background:var(--accent);border-radius:50%;
+  animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.6)}}
+.hdr-name{font-family:var(--mono);font-size:0.82rem;color:var(--text);letter-spacing:0.05em;}
+.hdr-name b{color:var(--accent);font-weight:600;}
+.hdr-r{display:flex;align-items:center;gap:8px;}
+.uname{font-family:var(--mono);font-size:0.63rem;color:var(--muted);}
+.uname strong{color:var(--text);}
+.admin-tag{font-family:var(--mono);font-size:0.52rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;padding:2px 6px;
+  background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.22);
+  color:var(--purple);margin-left:5px;}
+.exit-btn{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.08em;
+  text-transform:uppercase;background:transparent;border:1px solid var(--border2);
+  color:var(--muted);padding:5px 10px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:border-color 0.15s,color 0.15s;}
+.exit-btn:hover{border-color:var(--muted);color:var(--text);}
+
+/* stats */
+.stats{background:var(--surface);border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(2,1fr);}
+@media(min-width:520px){.stats{grid-template-columns:repeat(4,1fr);}}
+.stat{padding:11px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stat:nth-child(2n){border-right:none;}
+@media(min-width:520px){
+  .stat{border-bottom:none;}
+  .stat:nth-child(2n){border-right:1px solid var(--border);}
+  .stat:last-child{border-right:none;}
+}
+.sk{font-family:var(--mono);font-size:0.52rem;color:var(--muted);
+  letter-spacing:0.16em;text-transform:uppercase;margin-bottom:3px;}
+.sv{font-family:var(--mono);font-size:0.88rem;font-weight:600;}
+.c-green{color:var(--accent);}.c-amber{color:var(--amber);}.c-dim{color:var(--muted);}
+
+/* spotify */
+.sp-strip{margin:14px 14px 0;border:1px solid;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;}
+.sp-strip.on {border-color:rgba(34,211,160,0.2);background:rgba(34,211,160,0.03);}
+.sp-strip.off{border-color:rgba(245,166,35,0.2);background:rgba(245,166,35,0.03);}
+.sp-l{display:flex;align-items:center;gap:9px;}
+.sp-ind{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.on  .sp-ind{background:var(--accent);box-shadow:0 0 5px var(--accent);}
+.off .sp-ind{background:var(--amber);}
+.sp-info{font-size:0.8rem;color:var(--text);}
+.sp-info small{display:block;font-size:0.68rem;color:var(--muted);margin-top:1px;}
+.sp-action{font-family:var(--mono);font-size:0.63rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;
+  cursor:pointer;border:none;text-decoration:none;display:inline-block;
+  -webkit-tap-highlight-color:transparent;transition:opacity 0.15s;}
+.sp-action:active{opacity:0.75;}
+.sp-action.connect{background:var(--accent);color:var(--bg);}
+.sp-action.connect:hover{background:#2fffc0;}
+.sp-action.disconnect{background:transparent;border:1px solid var(--border2);color:var(--muted);}
+.sp-action.disconnect:hover{border-color:var(--muted);color:var(--text);background:transparent;}
+
+/* main */
+main{padding:16px 14px;max-width:1100px;margin:0 auto;}
+.sec{margin-top:24px;}.sec:first-child{margin-top:0;}
+.sec-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.sec-label{font-family:var(--mono);font-size:0.58rem;color:var(--muted);
+  letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap;}
+.sec-rule{flex:1;height:1px;background:var(--border);}
+.sec-act{font-family:var(--mono);font-size:0.58rem;color:var(--accent);
+  background:transparent;border:none;cursor:pointer;letter-spacing:0.06em;padding:2px 0;
+  -webkit-tap-highlight-color:transparent;}
+
+/* sessions */
+.sess-box{background:var(--surface);border:1px solid var(--border);padding:12px 14px;}
+.sess-item{display:flex;align-items:flex-start;gap:8px;
+  padding:7px 0;border-bottom:1px solid var(--border);}
+.sess-item:last-child{border-bottom:none;padding-bottom:0;}
+.sess-dev{font-family:var(--mono);font-size:0.68rem;color:var(--accent);flex-shrink:0;}
+.sess-q{font-size:0.78rem;color:var(--muted);}
+
+/* table */
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:0.78rem;min-width:340px;}
+thead th{background:var(--surface);color:var(--muted);font-family:var(--mono);
+  font-size:0.53rem;letter-spacing:0.13em;text-transform:uppercase;
+  padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody td{padding:9px 12px;border-bottom:1px solid rgba(28,37,53,0.7);vertical-align:middle;}
+tbody tr:hover td{background:rgba(255,255,255,0.01);}
+.ts{font-family:var(--mono);font-size:0.63rem;color:var(--muted);white-space:nowrap;}
+.did{font-family:var(--mono);font-size:0.66rem;color:var(--blue);}
+.det{color:var(--muted);font-size:0.75rem;max-width:240px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* badges */
+.badge{font-family:var(--mono);font-size:0.56rem;font-weight:600;
+  letter-spacing:0.07em;text-transform:uppercase;padding:2px 6px;white-space:nowrap;}
+.bw {color:#60a5fa;background:rgba(59,158,255,0.1);  border:1px solid rgba(59,158,255,0.18);}
+.bt {color:#34d399;background:rgba(34,211,160,0.08); border:1px solid rgba(34,211,160,0.16);}
+.bi {color:var(--purple);background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.18);}
+.bs {color:var(--green); background:rgba(29,185,84,0.1);  border:1px solid rgba(29,185,84,0.18);}
+.bti{color:var(--amber); background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.18);}
+.br {color:#f98e96;background:rgba(240,79,90,0.1);   border:1px solid rgba(240,79,90,0.18);}
+.bq {color:#94a3b8;background:rgba(74,85,104,0.2);   border:1px solid rgba(74,85,104,0.28);}
+.bto{color:var(--red);  background:rgba(240,79,90,0.12); border:1px solid rgba(240,79,90,0.25);}
+.bd {color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid var(--border);}
+.empty{font-family:var(--mono);font-size:0.63rem;color:var(--muted);
+  padding:18px 0;text-align:center;letter-spacing:0.07em;}
+
+/* user mgmt */
+.add-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+@media(min-width:540px){.add-grid{grid-template-columns:1fr 1fr 1.2fr auto auto;}}
+.add-grid input,.add-grid select{background:var(--surface);border:1px solid var(--border2);
+  padding:8px 11px;color:var(--text);font-family:var(--mono);font-size:0.72rem;
+  outline:none;-webkit-appearance:none;transition:border-color 0.15s;}
+.add-grid input:focus{border-color:var(--accent);}
+.add-grid select option{background:var(--surface);}
+.add-btn{background:var(--accent);color:var(--bg);border:none;padding:8px 14px;
+  font-family:var(--mono);font-size:0.65rem;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;cursor:pointer;white-space:nowrap;grid-column:1/-1;
+  -webkit-tap-highlight-color:transparent;transition:background 0.15s;}
+@media(min-width:540px){.add-btn{grid-column:auto;}}
+.add-btn:hover{background:#2fffc0;}
+.notice{font-family:var(--mono);font-size:0.67rem;padding:7px 11px;
+  margin-bottom:9px;display:none;letter-spacing:0.04em;border-left:2px solid;}
+.notice.ok {background:rgba(34,211,160,0.06);border-color:var(--accent);color:var(--accent);}
+.notice.err{background:rgba(240,79,90,0.06); border-color:var(--red);   color:#f98e96;}
+.del-btn{background:transparent;border:1px solid rgba(240,79,90,0.22);color:#f98e96;
+  padding:3px 8px;font-family:var(--mono);font-size:0.58rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background 0.15s;}
+.del-btn:hover{background:rgba(240,79,90,0.1);}
+.protected{font-family:var(--mono);font-size:0.6rem;color:var(--border2);}
+.sp-cell{display:flex;align-items:center;gap:5px;font-size:0.75rem;color:var(--muted);}
+.sp-pip{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.sp-pip.on{background:var(--accent);}.sp-pip.off{background:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <div class="pulse-ring"></div>
+    <div class="hdr-name">GAIA<b>.</b>HOME</div>
+  </div>
+  <div class="hdr-r">
+    <div class="uname">
+      <strong>{{ username }}</strong>
+      {% if is_admin %}<span class="admin-tag">admin</span>{% endif %}
+    </div>
+    <form method="POST" action="/logout" style="margin:0">
+      <button class="exit-btn" type="submit">Exit</button>
+    </form>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="sk">Server</div><div class="sv c-green">● ONLINE</div></div>
+  <div class="stat"><div class="sk">Queue</div><div class="sv c-green" id="sv-q">—</div></div>
+  <div class="stat"><div class="sk">Processed</div><div class="sv c-dim" id="sv-p">—</div></div>
+  <div class="stat"><div class="sk">Last Event</div><div class="sv c-dim" id="sv-l">—</div></div>
+</div>
+
+{% if device_id %}
+<div class="sp-strip {{ 'on' if spotify_connected else 'off' }}">
+  <div class="sp-l">
+    <div class="sp-ind"></div>
+    <div class="sp-info">
+      {% if spotify_connected %}
+        Spotify connected
+        <small>Say "Hey Gaia, play [song]" to use it</small>
+      {% else %}
+        Spotify not connected
+        <small>Tap to link your Spotify account</small>
+      {% endif %}
+    </div>
+  </div>
+  {% if spotify_connected %}
+    <form method="POST" action="/spotify/disconnect" style="margin:0">
+      <button class="sp-action disconnect" type="submit">Disconnect</button>
+    </form>
+  {% else %}
+    <a href="/spotify/connect" class="sp-action connect">Connect →</a>
+  {% endif %}
+</div>
+{% endif %}
+
+<main>
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-label">Active Sessions</span>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="sess-box" id="sess-box">
+      <div class="empty">// no active sessions</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-label">Event Log{% if not is_admin and device_id %} — {{ device_id }}{% endif %}</span>
+      <div class="sec-rule"></div>
+      <button class="sec-act" onclick="loadData()">↻ sync</button>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            {% if is_admin %}<th>Device</th>{% endif %}
+            <th>Event</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody id="log-body">
+          <tr><td colspan="4" class="empty">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% if is_admin %}
+  <div class="sec">
+    <div class="sec-hdr">
+      <span class="sec-label">User Management</span>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="notice" id="notice"></div>
+    <div class="add-grid">
+      <input type="text"     id="nu" placeholder="username"  autocapitalize="off" autocorrect="off">
+      <input type="password" id="np" placeholder="password">
+      <input type="text"     id="nd" placeholder="device_id" autocapitalize="off" autocorrect="off">
+      <select id="nr">
+        <option value="user">user</option>
+        <option value="admin">admin</option>
+      </select>
+      <button class="add-btn" onclick="addUser()">+ Add</button>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead>
+          <tr><th>Username</th><th>Role</th><th>Device ID</th><th>Spotify</th><th>Action</th></tr>
+        </thead>
+        <tbody id="user-body">
+          <tr><td colspan="5" class="empty">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+</main>
+
+<script>
+const IS_ADMIN  = {{ 'true' if is_admin else 'false' }};
+const MY_DEVICE = "{{ device_id or '' }}";
+const BM = {
+  wake_check:'bw',transcribe:'bt',intent:'bi',
+  spotify_toggle:'bs',spotify_authorized:'bs',
+  timer_done:'bti',reminder_done:'br',
+  queued:'bq',timeout:'bto'
+};
+function badge(t){return `<span class="badge ${BM[t]||'bd'}">${t.replace(/_/g,' ')}</span>`;}
+function notify(msg,ok){
+  const el=document.getElementById('notice');
+  el.textContent=(ok?'✓  ':'✕  ')+msg;
+  el.className='notice '+(ok?'ok':'err');
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',3000);
+}
+async function loadData(){
+  try{
+    const [lr,sr,qr]=await Promise.all([fetch('/api/logs'),fetch('/api/sessions'),fetch('/api/queue')]);
+    const logs=await lr.json(),sess=await sr.json(),q=await qr.json();
+    const qEl=document.getElementById('sv-q');
+    qEl.textContent=q.queued===0?'0':q.queued+' waiting';
+    qEl.className='sv '+(q.queued>0?'c-amber':'c-green');
+    document.getElementById('sv-p').textContent=q.processed;
+    if(logs.length)document.getElementById('sv-l').textContent=logs[0].ts.split('T')[1];
+    const sb=document.getElementById('sess-box');
+    const fs=IS_ADMIN?sess:Object.fromEntries(Object.entries(sess).filter(([k])=>k===MY_DEVICE));
+    const sk=Object.keys(fs);
+    sb.innerHTML=sk.length
+      ?sk.map(k=>`<div class="sess-item"><div class="sess-dev">${k}</div><div class="sess-q">waiting: &ldquo;${fs[k].question}&rdquo;</div></div>`).join('')
+      :'<div class="empty">// no active sessions</div>';
+    const fl=IS_ADMIN?logs:logs.filter(e=>e.device_id===MY_DEVICE);
+    const tb=document.getElementById('log-body');
+    const cols=IS_ADMIN?4:3;
+    tb.innerHTML=fl.length
+      ?fl.map(e=>{
+          const d=e.data&&(e.data.text||e.data.action||e.data.message||(e.data.position?`pos:${e.data.position}`:'')||JSON.stringify(e.data))||'—';
+          return `<tr><td class="ts">${e.ts.split('T')[1]}</td>${IS_ADMIN?`<td class="did">${e.device_id}</td>`:''}<td>${badge(e.type)}</td><td class="det" title="${d}">${d}</td></tr>`;
+        }).join('')
+      :`<tr><td colspan="${cols}" class="empty">// no events yet</td></tr>`;
+    if(IS_ADMIN)loadUsers();
+  }catch(e){console.error(e);}
+}
+async function loadUsers(){
+  const r=await fetch('/api/users');
+  const users=await r.json();
+  const tb=document.getElementById('user-body');
+  if(!users.length){tb.innerHTML='<tr><td colspan="5" class="empty">// no users</td></tr>';return;}
+  tb.innerHTML=users.map(u=>{
+    const sp=u.spotify_connected
+      ?`<div class="sp-cell"><div class="sp-pip on"></div>linked</div>`
+      :`<div class="sp-cell"><div class="sp-pip off"></div>none</div>`;
+    const act=u.username!=='admin'
+      ?`<button class="del-btn" onclick="deleteUser('${u.username}')">remove</button>`
+      :`<span class="protected">protected</span>`;
+    return `<tr><td style="font-family:var(--mono);font-size:0.73rem">${u.username}</td><td><span class="badge ${u.role==='admin'?'bi':'bq'}">${u.role}</span></td><td style="font-family:var(--mono);font-size:0.65rem;color:var(--muted)">${u.device_id||'—'}</td><td>${sp}</td><td>${act}</td></tr>`;
+  }).join('');
+}
+async function addUser(){
+  const body={
+    username:document.getElementById('nu').value.trim(),
+    password:document.getElementById('np').value,
+    device_id:document.getElementById('nd').value.trim(),
+    role:document.getElementById('nr').value
+  };
+  if(!body.username||!body.password){notify('username and password required',false);return;}
+  const r=await fetch('/api/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const res=await r.json();
+  if(res.ok){
+    notify(`user ${body.username} created`,true);
+    ['nu','np','nd'].forEach(id=>document.getElementById(id).value='');
+    loadUsers();
+  }else{notify(res.error||'failed to create user',false);}
+}
+async function deleteUser(u){
+  if(!confirm(`Remove user "${u}"?`))return;
+  const r=await fetch('/api/users/'+u,{method:'DELETE'});
+  const res=await r.json();
+  res.ok?notify('user removed',true):notify('failed',false);
+  loadUsers();
+}
+loadData();
+setInterval(loadData,4000);
+</script>
+</body>
+</html>

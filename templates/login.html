@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaia Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #080c10;
+    --surface: #0d1117;
+    --border:  #1e2a38;
+    --accent:  #00d4aa;
+    --danger:  #ff4757;
+    --text:    #c9d1d9;
+    --muted:   #4a5568;
+    --mono:    'Space Mono', monospace;
+    --sans:    'DM Sans', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    position: relative; overflow: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.25; pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,212,170,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px 36px;
+    width: 100%; max-width: 380px;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.4s ease;
+  }
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    border-color: var(--accent); border-style: solid;
+  }
+  .card::before { top:-1px; left:-1px; border-width: 2px 0 0 2px; }
+  .card::after  { bottom:-1px; right:-1px; border-width: 0 2px 2px 0; }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(10px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .header { margin-bottom: 34px; }
+  .logo-row { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .logo-mark {
+    width:34px; height:34px;
+    border: 2px solid var(--accent); border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink: 0;
+  }
+  .logo-mark::before {
+    content: '';
+    width:8px; height:8px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:0.4; transform:scale(0.75); }
+  }
+  .logo-name {
+    font-family: var(--mono); font-size: 1.05rem;
+    color: var(--text); letter-spacing: 0.05em;
+  }
+  .logo-name span { color: var(--accent); }
+  .tagline {
+    font-family: var(--mono); font-size: 0.6rem;
+    color: var(--muted); letter-spacing: 0.15em;
+    text-transform: uppercase; padding-left: 46px;
+  }
+  .field { margin-bottom: 18px; }
+  .field-label {
+    display:flex; align-items:center; gap:6px;
+    font-family: var(--mono); font-size: 0.62rem;
+    color: var(--muted); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 7px;
+  }
+  .field-label::before { content: '//'; color: var(--accent); opacity: 0.6; }
+  input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: var(--mono); font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,170,0.08);
+  }
+  .error-box {
+    background: rgba(255,71,87,0.07);
+    border: 1px solid rgba(255,71,87,0.25);
+    border-left: 3px solid var(--danger);
+    border-radius: 2px;
+    padding: 10px 14px;
+    font-family: var(--mono); font-size: 0.73rem;
+    color: #ff8b96; margin-bottom: 18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .error-box::before { content:'ERR'; font-weight:700; color:var(--danger); }
+  .btn {
+    width: 100%;
+    background: var(--accent); color: #080c10;
+    border: none; border-radius: 2px;
+    padding: 13px;
+    font-family: var(--mono); font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover  { background: #00f0c0; }
+  .btn:active { transform: scale(0.98); }
+  .footer-note {
+    text-align:center; margin-top:24px;
+    font-family: var(--mono); font-size: 0.58rem;
+    color: var(--muted); letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo-mark"></div>
+      <div class="logo-name">GAIA<span>.</span>HOME</div>
+    </div>
+    <div class="tagline">Smart Home System v1.0</div>
+  </div>
+  {% if error %}
+  <div class="error-box">{{ error }}</div>
+  {% endif %}
+  <form method="POST">
+    <div class="field">
+      <div class="field-label">Username</div>
+      <input type="text" name="username" autocomplete="username" autofocus required spellcheck="false">
+    </div>
+    <div class="field">
+      <div class="field-label">Password</div>
+      <input type="password" name="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit">Authenticate →</button>
+  </form>
+  <div class="footer-note">GAIA HOME &middot; LOCAL NETWORK ONLY</div>
+</div>
+</body>
+</html>
