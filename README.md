@@ -512,22 +512,22 @@ sudo systemctl start cloudflared
 
 ### Hardware (per node + server)
 
-| Component | Qty | Unit Cost (USD) | Total |
-|---|---|---|---|
-| ESP32-C3 SuperMini | 1 | $7.49 | $7.49 |
-| INMP441 microphone | 1 | $3.69 | $3.69 |
-| MAX98357A amplifier | 1 | $4.34 | $4.34 |
-| Small speaker 3W | 2 | $2.06 | $4.12 |
-| WS2812B LED strip | 1 | $2.71 | $2.71 |
-| 18650 Li-ion battery | 1 | $4.81 | $4.81 |
-| TP4056 charger | 2 | $1.31 | $2.62 |
-| MT3608 boost converter | 1 | $2.28 | $2.28 |
-| Enclosure/case | 1 | $5.00 | $5.00 |
-| Misc (wires, resistors) | 1 | $10.88 | $10.88 |
-| Raspberry Pi 5 8GB | 1 | $90.00 | $90.00 |
-| 64GB MicroSD | 1 | $8.99 | $8.99 |
-| Ethernet cable 1m | 1 | $2.99 | $2.99 |
-| **TOTAL** | | | **$149.92** |
+| Component | Qty | Unit Cost (USD) | Total | Distributor |
+|---|---|---|---|---|
+| ESP32-C3 SuperMini | 1 | $7.49 | $7.49 | Amazon |
+| INMP441 microphone | 1 | $3.69 | $3.69 | Amazon |
+| MAX98357A amplifier | 1 | $4.34 | $4.34 | Amazon |
+| Small speaker 3W | 2 | $2.06 | $4.12 | Amazon |
+| WS2812B LED strip | 1 | $2.71 | $2.71 | Amazon |
+| 18650 Li-ion battery | 1 | $4.81 | $4.81 | Amazon |
+| TP4056 charger | 2 | $1.31 | $2.62 | Amazon |
+| MT3608 boost converter | 1 | $2.28 | $2.28 | Amazon |
+| Enclosure/case | 1 | $5.00 | $5.00 | Local Vendor |
+| Misc (wires, resistors) | 1 | $10.88 | $10.88 | Mercy Electronics |
+| Raspberry Pi 5 8GB | 1 | $146.83 | $146.83 | Robu |
+| 64GB MicroSD | 1 | $10.88 | $10.88 | Amazon |
+| Cat6 Ethernet cable | 1 | $2.16 | $2.16 | Amazon |
+| **TOTAL** | | | **$196.93** | |
 
 ### Software
 
