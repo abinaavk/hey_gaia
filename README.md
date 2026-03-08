@@ -27,7 +27,6 @@
 - [Deployment](#deployment)
 - [Bill of Materials](#bill-of-materials)
 - [Roadmap](#roadmap)
-- [License](#license)
 
 ---
 
