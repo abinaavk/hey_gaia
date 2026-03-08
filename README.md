@@ -557,11 +557,5 @@ All software components are free and open source.
 
 ---
 
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
----
-
 *Built by Abinaav K · Chennai, India · 2026*  
 *GitHub: [github.com/Abinaavk/hey_gaia](https://github.com/Abinaavk/hey_gaia)*
