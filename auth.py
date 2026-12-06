@@ -20,9 +20,13 @@ def init_db():
     """)
     con.commit()
     if not cur.execute("SELECT 1 FROM users").fetchone():
-        _create_user(cur, "admin", os.getenv("ADMIN_PASSWORD","admin123"), "admin", None)
+        password = os.environ.get("ADMIN_PASSWORD", "")
+        if not password:
+            con.close()
+            raise RuntimeError("Set a private ADMIN_PASSWORD before first startup")
+        _create_user(cur, "admin", password, "admin", None)
         con.commit()
-        print("[auth] Default admin created. Change ADMIN_PASSWORD in .env!")
+        print("[auth] Admin created from private configuration.")
     con.close()
 
 def hash_pw(pw):

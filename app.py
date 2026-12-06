@@ -20,7 +20,9 @@ from auth import (
 )
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "change_me_in_env")
+app.secret_key = os.environ["SECRET_KEY"]
+if not app.secret_key:
+    raise RuntimeError("Set a private SECRET_KEY in .env before starting")
 
 init_db()
 init_spotify_db()
@@ -308,7 +310,7 @@ def fmt_dur(s):
 if __name__ == '__main__':
     try:
         from waitress import serve
-        print("Gaia Home running on http://0.0.0.0:5000")
+        print("Gaia Home running on http://0.0.0.0:5101")
         serve(app, host='0.0.0.0', port=5101, threads=4)
     except ImportError:
         app.run(host='0.0.0.0', port=5101, debug=False, threaded=True)
